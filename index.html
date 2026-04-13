@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilipinaMart — Sariling Tindahan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0038A8;
+    --red: #CE1126;
+    --gold: #FCD116;
+    --blue-light: #e8eeff;
+    --red-light: #ffeaea;
+    --gold-light: #fffbea;
+    --white: #ffffff;
+    --bg: #f7f8fc;
+    --text: #1a1a2e;
+    --text-muted: #666680;
+    --card-shadow: 0 2px 16px rgba(0,56,168,0.10);
+    --radius: 14px;
+    --transition: 0.22s ease;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,56,168,0.08);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue) 50%, var(--red) 50%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-title span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .nav-links a:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+
+  .cart-btn {
+    position: relative;
+    background: var(--blue);
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 8px 18px !important;
+    font-weight: 600 !important;
+    transition: background var(--transition) !important;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+  }
+
+  .cart-btn:hover { background: #002a7a !important; color: #fff !important; }
+
+  .cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    display: none;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ===== HERO ===== */
+  #home {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, rgba(0,30,100,0.82) 0%, rgba(180,10,30,0.70) 100%),
+      url('https://images.unsplash.com/photo-1627123424574-724758594e93?w=1600&q=95') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  /* ===== AD BANNERS ===== */
+  .ads-section {
+    padding: 3.5rem 2rem;
+    background: var(--white);
+  }
+  .ads-section .section-header { margin-bottom: 2rem; }
+  .ads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .ad-banner {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.18);
+    transition: transform var(--transition), box-shadow var(--transition);
+    text-decoration: none;
+  }
+  .ad-banner:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  }
+  .ad-banner.large { grid-column: 1 / -1; min-height: 360px; }
+  .ad-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.5s ease;
+  }
+  .ad-banner:hover .ad-bg { transform: scale(1.06); }
+  .ad-overlay { position: absolute; inset: 0; z-index: 1; }
+  .ad-content { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+  .ad-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--blue);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .ad-content h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .ad-content p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 1rem;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  }
+  .ad-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 9px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+  }
+  .ad-btn:hover { background: var(--gold); color: var(--blue); transform: scale(1.05); }
+  @media (max-width: 640px) {
+    .ads-grid { grid-template-columns: 1fr; }
+    .ad-banner.large { grid-column: auto; min-height: 240px; }
+    .ad-banner { min-height: 200px; }
+  }
+
+  .hero-sun {
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(252,209,22,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: var(--gold);
+    border: 1px solid rgba(252,209,22,0.4);
+    border-radius: 50px;
+    padding: 5px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .hero-content h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-content p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 24px rgba(252,209,22,0.4);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(252,209,22,0.5);
+  }
+
+  /* ===== SECTION WRAPPER ===== */
+  section { padding: 5rem 2rem; }
+
+  .section-header { text-align: center; margin-bottom: 3rem; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 50px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+    margin: 0.8rem auto 0;
+  }
+
+  /* ===== PRODUCTS ===== */
+  #products { background: var(--bg); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,56,168,0.15);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+  }
+
+  .product-img-wrap {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: #e8eeff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-img-wrap img {
+    transform: scale(1.07);
+  }
+
+  .product-info {
+    padding: 1.1rem 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .product-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .product-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--red);
+  }
+
+  .add-to-cart {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    white-space: nowrap;
+  }
+
+  .add-to-cart:hover {
+    background: var(--red);
+    transform: scale(1.04);
+  }
+
+  .add-to-cart:active { transform: scale(0.97); }
+
+  /* ===== EMPLOYEES ===== */
+  #employees { background: var(--white); }
+
+  .employees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .employee-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 2rem 1.2rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+    border-top: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .employee-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 70px;
+    background: linear-gradient(135deg, var(--blue) 50%, var(--red) 100%);
+    z-index: 0;
+  }
+
+  .employee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(0,56,168,0.15);
+  }
+
+  .employee-avatar {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    display: block;
+    margin: 0 auto 1rem;
+    background: var(--blue-light);
+  }
+
+  .employee-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .employee-role {
+    font-size: 0.82rem;
+    color: var(--blue);
+    font-weight: 600;
+    background: var(--blue-light);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    background: linear-gradient(135deg, var(--blue) 0%, #1a4fcf 60%, var(--red) 100%);
+    color: #fff;
+    text-align: center;
+  }
+
+  #about .section-tag {
+    background: rgba(255,255,255,0.18);
+    color: var(--gold);
+    border: 1px solid rgba(252,209,22,0.3);
+  }
+
+  #about h2 { color: #fff; }
+  #about .divider { background: var(--gold); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .about-card {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    backdrop-filter: blur(4px);
+    transition: background var(--transition);
+  }
+
+  .about-card:hover { background: rgba(255,255,255,0.17); }
+
+  .about-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .about-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.88rem;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--blue);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    border-left: 4px solid var(--gold);
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== MOBILE NAV ===== */
+  @media (max-width: 720px) {
+    .hamburger { display: flex; }
+    nav { padding: 0 1.2rem; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      flex-direction: column;
+      padding: 1rem;
+      gap: 0.25rem;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .nav-links.open { display: flex; }
+    .nav-links a { width: 100%; }
+
+    section { padding: 3.5rem 1.2rem; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .product-img-wrap { height: 180px; }
+    .employees-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.55s ease both; }
+
+  /* stagger for grid children */
+  .products-grid .product-card:nth-child(1) { animation-delay: 0.05s; }
+  .products-grid .product-card:nth-child(2) { animation-delay: 0.12s; }
+  .products-grid .product-card:nth-child(3) { animation-delay: 0.19s; }
+  .products-grid .product-card:nth-child(4) { animation-delay: 0.26s; }
+  .products-grid .product-card:nth-child(5) { animation-delay: 0.33s; }
+  .products-grid .product-card:nth-child(6) { animation-delay: 0.40s; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">FM</div>
+    <span class="nav-title">Filipina<span>Mart</span></span>
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#employees">Employees</a></li>
+    <li><a href="#about">About</a></li>
+    <li>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-sun"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇵🇭 Proudly Filipino</div>
+    <h1>Premium <em>Wallets</em><br>Para sa Bawat Pilipino</h1>
+    <p>Genuine leather, RFID-blocking, at stylish designs — mababang presyo, mataas na kalidad!</p>
+    <a href="#products" class="hero-cta">Mag-Shopping Na →</a>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,30 C360,65 1080,-5 1440,30 L1440,60 L0,60 Z" fill="#f7f8fc"/>
+  </svg>
+</section>
+
+<!-- ===== HD AD BANNERS ===== -->
+<div class="ads-section">
+  <div class="section-header">
+    <div class="section-tag">🔥 Mga Espesyal na Alok</div>
+    <h2>Exclusive Deals</h2>
+    <p>Huwag palampasin ang mga pinakamahusay na presyo — ngayon lang ito!</p>
+    <div class="divider"></div>
+  </div>
+  <div class="ads-grid">
+
+    <!-- 👉 MALAKING AD BANNER (top) — palitan ang image URL dito -->
+    <a href="#products" class="ad-banner large">
+      <img class="ad-bg"
+        src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1400&q=95"
+        alt="Grand Sale Ad">
+      <div class="ad-overlay" style="background: linear-gradient(to top, rgba(0,20,80,0.88) 0%, rgba(0,20,80,0.15) 60%, transparent 100%);"></div>
+      <div class="ad-content">
+        <div class="ad-tag">🎉 Grand Sale</div>
+        <h3>Hanggang 50% Off — Lahat ng Wallets!</h3>
+        <p>Limited stocks lang — mag-order na bago pa maubusan. Free shipping sa ₱999+!</p>
+        <span class="ad-btn">Shop Now →</span>
+      </div>
+    </a>
+
+    <!-- 👉 KALIWANG AD — palitan ang image URL dito -->
+    <a href="#products" class="ad-banner">
+      <img class="ad-bg"
+        src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=95"
+        alt="Leather Collection Ad">
+      <div class="ad-overlay" style="background: linear-gradient(to top, rgba(0,56,168,0.90) 0%, rgba(0,56,168,0.10) 70%, transparent 100%);"></div>
+      <div class="ad-content">
+        <div class="ad-tag">✨ New Collection</div>
+        <h3>Premium Leather Series</h3>
+        <p>Genuine full-grain leather. Para sa mga may mataas na pamantayan!</p>
+        <span class="ad-btn">View Collection →</span>
+      </div>
+    </a>
+
+    <!-- 👉 KANANG AD — palitan ang image URL dito -->
+    <a href="#products" class="ad-banner">
+      <img class="ad-bg"
+        src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=800&q=95"
+        alt="Tech Wallet Ad">
+      <div class="ad-overlay" style="background: linear-gradient(to top, rgba(120,10,30,0.90) 0%, rgba(120,10,30,0.10) 70%, transparent 100%);"></div>
+      <div class="ad-content">
+        <div class="ad-tag">🛡️ RFID Protected</div>
+        <h3>Tech-Forward Wallets</h3>
+        <p>Anti-theft RFID blocking — protektado ang iyong mga card sa digital theft!</p>
+        <span class="ad-btn">Explore →</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ===== PRODUCTS SECTION ===== -->
+<section id="products">
+  <div class="section-header">
+    <div class="section-tag">🛍️ Mga Produkto</div>
+    <h2>Featured Products</h2>
+    <p>Pinili namin ang pinakamahusay para sa inyo. Lahat ay may kalidad at sulit na presyo!</p>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ===== EMPLOYEES SECTION ===== -->
+<section id="employees">
+  <div class="section-header">
+    <div class="section-tag">👨‍💼 Ang Aming Koponan</div>
+    <h2>Our Team</h2>
+    <p>Narito ang mga taong nagtatrabaho para sa inyo araw-araw. Maaasahan at dedikado!</p>
+    <div class="divider"></div>
+  </div>
+  <div class="employees-grid" id="employeesGrid"></div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">ℹ️ Tungkol Sa Amin</div>
+    <h2>About FilipinaMart</h2>
+    <p>Isang tindahan na puro pagmamahal at dedikasyon. Para sa mga Pilipino, ng mga Pilipino.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">🌺</div>
+      <h3>Sariling Atin</h3>
+      <p>Lahat ng produkto ay gawa o pinili ng mga Pilipino. Suporta sa lokal na negosyo!</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🚀</div>
+      <h3>Mabilis na Delivery</h3>
+      <p>Free delivery para sa orders na ₱500+. Ipapadala namin agad-agad!</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">💯</div>
+      <h3>100% Legit</h3>
+      <p>Garantisadong tunay ang lahat ng produkto. Pag hindi ka nasiyahan, ibabalik namin!</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🤝</div>
+      <h3>Suporta 24/7</h3>
+      <p>May katanungan ka ba? Nandito kami palagi. Makipag-ugnayan sa amin anytime!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2026 <strong>FilipinaMart</strong> — Gawa sa pagmamahal 🇵🇭 | Lahat ng karapatan ay nakalaan.</p>
+</footer>
+
+<!-- ===== TOAST NOTIFICATION ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===========================================================
+  // 👉 DITO PALITAN ANG MGA PRODUKTO (EASY LANG!)
+  // Palitan lang ang name, price, desc, at image URL
+  // ===========================================================
+  const products = [
+    {
+      name: "Genuine Leather Bifold Wallet",
+      price: "₱899",
+      desc: "Full-grain cowhide leather. 8 card slots, 2 bill compartments. Sulit at matibay!",
+      image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=95",
+      badge: "Best Seller"
+    },
+    {
+      name: "Slim Minimalist Card Wallet",
+      price: "₱499",
+      desc: "Ultra-manipis na wallet — kasya sa likod ng cellphone. RFID-blocking tech!",
+      image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=95",
+      badge: "Bagong Dating"
+    },
+    {
+      name: "Luxury Crocodile Pattern Wallet",
+      price: "₱1,299",
+      desc: "Croc-embossed premium PU leather. Para sa may class — regalo-worthy!",
+      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=95",
+      badge: "Premium"
+    },
+    {
+      name: "Vintage Brown Long Wallet",
+      price: "₱750",
+      desc: "Long-style wallet na may zipper. Maraming bulsa — ID, coins, bills, lahat!",
+      image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=95",
+      badge: "Sale"
+    },
+    {
+      name: "Women's Floral Zip Wallet",
+      price: "₱649",
+      desc: "Para sa mga babae — florals + pastel colors. Makulay at fashionable!",
+      image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&q=95",
+      badge: null
+    },
+    {
+      name: "Carbon Fiber RFID Wallet",
+      price: "₱1,099",
+      desc: "Modern carbon fiber design na may anti-theft RFID shield. Tech-savvy na Pinoy!",
+      image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=95",
+      badge: "Trending"
+    }
+  ];
+
+  // ===========================================================
+  // 👉 DITO PALITAN ANG MGA EMPLEYADO
+  // Palitan ang name, role, at image URL
+  // ===========================================================
+  // ===========================================================
+  // 👉 DITO PALITAN ANG MGA EMPLEYADO (10 CARDS)
+  // Palitan ang name, role, at image URL
+  // ===========================================================
+  const employees = [
+    {
+      name: "Abrio, Xyrizh ",
+      role: "Store Manager",
+      image: "https://i.ibb.co/xqqp4YxR/0aeee52a-aa9f-4a54-802a-df96f413ca2a-1.jpg"
+    },
+    {
+      name: "Zafra, Madeline",
+      role: "Sales Lead",
+      image: "https://i.ibb.co/4ZThkmtf/7c0ee0d5-9157-4568-a689-2567bbf6dbb5-1.jpg"
+    },
+    {
+      name: "Basilio, Mary Joy ",
+      role: "Customer Support",
+      image: "https://i.ibb.co/FLH8D43F/c00117bc-42cb-4225-b508-e982686b9bde.jpg"
+    },
+    {
+      name: "Dela Cruz, Andrei",
+      role: "Logistics Staff",
+      image: "https://i.ibb.co/bgJB0yJm/2cb89c23-f1a2-4daa-aaf5-b6d7b321ef77.jpg"
+    },
+    {
+      name: "Dela Rosa, Jenny Rose",
+      role: "Social Media Manager",
+      image: "https://i.ibb.co/xqxSw3jF/ceb51bce-84e6-4da9-af97-f5718eed0ef3.jpg"
+    },
+    {
+      name: "Maranan, Janella Nicole",
+      role: "Head of Finance",
+      image: "https://i.ibb.co/XfG8Dh7x/6a0d19da-5637-4ac3-8b69-365ee3d7ceaf.jpg"
+    },
+    {
+      name: "Maur, Maureen Joyce",
+      role: "Product Curator",
+      image: "https://i.ibb.co/xtX5Y8Km/a6d6e3ae-54f8-4b4d-8434-db93a23c23be.jpg"
+    },
+    {
+      name: "Quibuyen, Ghilbert",
+      role: "Warehouse Chief",
+      image: "https://i.ibb.co/4n2q1yGW/ef97606d-b933-48b9-aafc-2e83a69337f3.jpg"
+    },
+    {
+      name: "Sabanal, Rayza Mae",
+      role: "Marketing Officer",
+      image: "https://i.ibb.co/KzrDpkQ2/14dde4d3-c0aa-4666-a4f7-c9fccda17153-1.jpg"
+    },
+    {
+      name: "Altizo, Zairalyn",
+      role: "IT & Web Admin",
+      image: "https://i.ibb.co/N6Txgs5X/2dd36790-f865-4be7-9311-b9f10f1119b5.jpg"
+    }
+  ];
+
+  // ===========================================================
+  // CART LOGIC (UI only — walang backend)
+  // ===========================================================
+  let cartCount = 0;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function addToCart(name) {
+    cartCount++;
+    const el = document.getElementById('cartCount');
+    el.textContent = cartCount;
+    el.style.display = 'flex';
+    showToast('✅ Naidagdag sa cart: ' + name);
+  }
+
+  function openCart() {
+    showToast(cartCount === 0
+      ? '🛒 Wala pang laman ang iyong cart!'
+      : '🛒 ' + cartCount + ' item(s) sa iyong cart. (UI only)');
+  }
+
+  // ===========================================================
+  // RENDER PRODUCTS
+  // ===========================================================
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = products.map((p, i) => `
+      <div class="product-card fade-up" style="animation-delay:${0.05 + i * 0.07}s">
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}" loading="eager" crossorigin="anonymous">
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <span class="product-price">${p.price}</span>
+            <button class="add-to-cart" onclick="addToCart('${p.name.replace(/'/g,"\\'")}')">+ Cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===========================================================
+  // RENDER EMPLOYEES
+  // ===========================================================
+  function renderEmployees() {
+    const grid = document.getElementById('employeesGrid');
+    grid.innerHTML = employees.map((e, i) => `
+      <div class="employee-card fade-up" style="animation-delay:${0.05 + i * 0.09}s">
+        <img class="employee-avatar" src="${e.image}" alt="${e.name}" loading="lazy" onerror="this.src='https://placehold.co/88x88/0038A8/FCD116?text=${encodeURIComponent(e.name[0])}'">
+        <div class="employee-name">${e.name}</div>
+        <span class="employee-role">${e.role}</span>
+      </div>
+    `).join('');
+  }
+
+  // ===========================================================
+  // HAMBURGER MENU (Mobile)
+  // ===========================================================
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // ===========================================================
+  // INIT
+  // ===========================================================
+  renderProducts();
+  renderEmployees();
+</script>
+</body>
+</html>
